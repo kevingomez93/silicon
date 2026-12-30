@@ -3,3 +3,4 @@ packages:
 allowBuilds:
   esbuild: true
   wasm-pack: true
+  workerd: true

@@ -1,4 +1,4 @@
-import { hex, num, type Trace } from "./types";
+import { hex, num, type Frame, type Row, type Trace } from "./types";
 export const colors = ["#47dcff", "#b095ff", "#ffac56", "#4de5a1", "#6d9eff"];
 export const units = {
   pc: [
@@ -116,4 +116,27 @@ export function stages(t: Trace) {
       : "Bypass",
     result === null ? "—" : "x" + d.rd + " ← " + num(result),
   ];
+}
+export function pipelineRoutes(frame: Frame, listing: Row[]) {
+  const r: Route[] = [];
+  const path = (from: Unit, to: Unit, stage: number, value: number) =>
+    r.push({ from, to, stage, value });
+  const fetch = frame.slots[0];
+  if (fetch) {
+    path("pc", "imem", 0, fetch.pc);
+    const row = listing[fetch.pc / 4];
+    if (row) path("imem", "decode", 0, row.word);
+  }
+  const decoded = frame.slots[1] && listing[frame.slots[1].pc / 4]?.decoded;
+  if (decoded) {
+    if (decoded.rs1 !== null) path("decode", "regs", 1, decoded.rs1);
+    if (decoded.rs2 !== null) path("decode", "regs", 1, decoded.rs2);
+  }
+  if (frame.ex)
+    r.push(...routes(frame.ex).filter((route) => route.stage === 2));
+  if (frame.mem)
+    r.push(...routes(frame.mem).filter((route) => route.stage === 3));
+  if (frame.wb)
+    r.push(...routes(frame.wb).filter((route) => route.stage === 4));
+  return r;
 }

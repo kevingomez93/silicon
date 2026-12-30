@@ -2,7 +2,7 @@ import * as T from "three/webgpu";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { hex, num } from "../engine/types";
 import { get, set, packets, useSim } from "../engine/store";
-import { colors, routes, type Unit } from "../engine/flow";
+import { colors, type Unit } from "../engine/flow";
 import { loadDie, disposeModel } from "./asset";
 import { createLens, studio } from "./studio";
 import { ids, path, tint } from "./die";
@@ -239,7 +239,7 @@ export async function start(host: HTMLDivElement, zoom: (z: number) => void) {
   }
   let startTime = 0,
     duration = 1,
-    active: ReturnType<typeof routes> = [],
+    active: (typeof packets)[number] = [],
     raf = 0;
   let lastFrame = performance.now();
   function draw(now: number) {
@@ -277,7 +277,7 @@ export async function start(host: HTMLDivElement, zoom: (z: number) => void) {
     if (packets.length) {
       const t = packets.at(-1)!;
       packets.length = 0;
-      active = routes(t);
+      active = t;
       startTime = now;
       duration =
         state.status === "Running"
