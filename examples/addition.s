@@ -1,0 +1,13 @@
+# Load two values
+ADDI x1, x0, 10
+ADDI x2, x0, 20
+
+# Add them together
+ADD  x3, x1, x2
+
+# Store and reload
+SW   x3, 0(x0)
+LW   x4, 0(x0)
+
+# Halt execution
+EBREAK

@@ -1,0 +1,222 @@
+[
+  {
+    "file": "addition",
+    "title": "Addition & Memory",
+    "description": "Add 10 and 20, then save and reload the sum.",
+    "goal": "Follow a value from the ALU through RAM and back to a register.",
+    "watch": "Step through ADD, SW and LW. The store changes RAM before x4 receives the same value.",
+    "line": 6,
+    "registers": {
+      "3": 30,
+      "4": 30
+    },
+    "words": [30]
+  },
+  {
+    "file": "hello",
+    "title": "Hello CPU",
+    "description": "Read the first letter of a greeting from RAM.",
+    "goal": "Connect a character to its byte value.",
+    "watch": "LBU reads H as 72. ECALL stops the CPU with the greeting still in memory.",
+    "line": 5,
+    "registers": {
+      "10": 72
+    },
+    "words": []
+  },
+  {
+    "file": "subtraction",
+    "title": "Subtraction",
+    "description": "Subtract 12 from 5.",
+    "goal": "Recognize a negative 32-bit result.",
+    "watch": "SUB writes 0xFFFFFFF9. Compare the signed decimal and hexadecimal columns.",
+    "line": 3,
+    "registers": {
+      "10": -7
+    },
+    "words": []
+  },
+  {
+    "file": "multiply",
+    "title": "Repeated Addition",
+    "description": "Multiply 6 by 4 using a loop.",
+    "goal": "Build multiplication from base integer instructions.",
+    "watch": "Each ADD increases x3 by six. The fourth decrement makes the branch fall through.",
+    "line": 7,
+    "registers": {
+      "3": 24
+    },
+    "words": []
+  },
+  {
+    "file": "fibonacci",
+    "title": "Fibonacci Sequence",
+    "description": "Compute F(10) starting with 0 and 1.",
+    "goal": "Preserve the previous two terms while advancing the sequence.",
+    "watch": "Watch t1 hold the new term while the two moves advance a0 and a1.",
+    "line": 7,
+    "registers": {
+      "10": 55
+    },
+    "words": [55]
+  },
+  {
+    "file": "factorial",
+    "title": "Factorial",
+    "description": "Calculate 5! without a multiply instruction.",
+    "goal": "Use an inner addition loop for each factor.",
+    "watch": "Each visit to MV saves a partial product before the accumulator resets.",
+    "line": 4,
+    "registers": {
+      "10": 120
+    },
+    "words": []
+  },
+  {
+    "file": "array_sum",
+    "title": "Array Sum",
+    "description": "Sum five words from initialized RAM.",
+    "goal": "Distinguish a byte address from a word index.",
+    "watch": "LW reads addresses 0, 4, 8, 12 and 16. The pointer moves four bytes per word.",
+    "line": 8,
+    "registers": {
+      "10": 25
+    },
+    "words": []
+  },
+  {
+    "file": "bubble_sort",
+    "title": "Bubble Sort",
+    "description": "Sort five signed words in place.",
+    "goal": "Trace a conditional swap and a shrinking loop.",
+    "watch": "When the left value is larger, two stores swap the pair. Each pass leaves the largest remaining value on the right.",
+    "line": 12,
+    "registers": {
+      "10": -2
+    },
+    "words": [-2, 1, 3, 5, 8]
+  },
+  {
+    "file": "linear_search",
+    "title": "Linear Search",
+    "description": "Find 9 in an unsorted array.",
+    "goal": "Use an early exit to return a zero-based index.",
+    "watch": "BEQ skips the remaining items on a match. Change the key to 99 to return −1.",
+    "line": 10,
+    "registers": {
+      "10": 3
+    },
+    "words": []
+  },
+  {
+    "file": "binary_search",
+    "title": "Binary Search",
+    "description": "Find 12 in seven sorted words.",
+    "goal": "Halve an inclusive search interval.",
+    "watch": "SRLI computes the midpoint. SLLI multiplies its index by four to form a byte offset.",
+    "line": 11,
+    "registers": {
+      "10": 4
+    },
+    "words": []
+  },
+  {
+    "file": "call",
+    "title": "Function Calls",
+    "description": "Double 21 in a subroutine.",
+    "goal": "See how a return address connects caller and callee.",
+    "watch": "JAL saves PC + 4 in ra. RET jumps back to the store and discards its own link.",
+    "line": 3,
+    "registers": {
+      "10": 42
+    },
+    "words": [42]
+  },
+  {
+    "file": "stack",
+    "title": "Stack Operations",
+    "description": "Push two values and pop them in reverse order.",
+    "goal": "Track a downward-growing stack and restore sp.",
+    "watch": "The first load recovers the last value pushed. Each pop advances sp by one 16-byte frame.",
+    "line": 8,
+    "registers": {
+      "10": 22,
+      "11": 11,
+      "2": 256
+    },
+    "words": []
+  },
+  {
+    "file": "recursion",
+    "title": "Recursion",
+    "description": "Recursively sum 5 + 4 + 3 + 2 + 1.",
+    "goal": "Save an argument and return address in each stack frame.",
+    "watch": "After the base case, each return restores its own ra and adds one saved argument.",
+    "line": 13,
+    "registers": {
+      "10": 15,
+      "2": 256
+    },
+    "words": []
+  },
+  {
+    "file": "branch",
+    "title": "Branch Prediction",
+    "description": "Compare an alternating branch with a loop branch.",
+    "goal": "Predict each decision before stepping.",
+    "watch": "BEQZ alternates taken and fall-through. BNEZ is taken seven times, then falls through. This core shows actual decisions only.",
+    "line": 5,
+    "registers": {
+      "10": 4
+    },
+    "words": []
+  },
+  {
+    "file": "data_hazard",
+    "title": "Data Hazard",
+    "description": "Follow a chain of dependent ALU operations.",
+    "goal": "Identify read-after-write dependencies.",
+    "watch": "SUB needs the preceding ADD result. A pipeline might forward it. Here ADD has already committed.",
+    "line": 3,
+    "registers": {
+      "10": 21
+    },
+    "words": []
+  },
+  {
+    "file": "load_use",
+    "title": "Load-Use Hazard",
+    "description": "Consume a loaded word immediately.",
+    "goal": "Identify where a pipeline might need to stall.",
+    "watch": "LW must obtain 21 from RAM before ADD can double it. The single-cycle core commits the load first.",
+    "line": 4,
+    "registers": {
+      "10": 42
+    },
+    "words": []
+  },
+  {
+    "file": "locality",
+    "title": "Cache Locality",
+    "description": "Scan four adjacent words twice.",
+    "goal": "Distinguish spatial locality from temporal reuse.",
+    "watch": "The four loads share one aligned 16-byte block. The second pass reuses it. Follow addresses in the trace.",
+    "line": 10,
+    "registers": {
+      "10": 20
+    },
+    "words": []
+  },
+  {
+    "file": "conflict",
+    "title": "Cache Conflict",
+    "description": "Alternate between words 64 bytes apart.",
+    "goal": "Map addresses to a hypothetical 64-byte direct-mapped cache.",
+    "watch": "With 16-byte blocks, addresses 0 and 64 compete for index 0. Observe the alternating addresses in RAM.",
+    "line": 9,
+    "registers": {
+      "10": 40
+    },
+    "words": []
+  }
+]

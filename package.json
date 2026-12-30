@@ -1,0 +1,22 @@
+{
+  "name": "silicon",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.3.4",
+  "scripts": {
+    "build:wasm": "wasm-pack build crates/wasm-bindings --target web --out-dir ../../apps/web/src/wasm --out-name silicon --no-pack",
+    "dev": "pnpm build:wasm && pnpm --filter @silicon/web dev",
+    "build": "pnpm build:wasm && pnpm --filter @silicon/web build",
+    "test": "cargo test --workspace && pnpm build:wasm && vitest run tests/unit",
+    "test:e2e": "pnpm build && playwright test",
+    "cli": "cargo run -q -p cpu-core --",
+    "generate:assets": "node blender/scripts/build.mjs",
+    "bake:materials": "node apps/web/scripts/bake.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.61.1",
+    "vitest": "^4.0.18",
+    "wasm-pack": "0.15.2",
+    "prettier": "^3.8.1"
+  }
+}

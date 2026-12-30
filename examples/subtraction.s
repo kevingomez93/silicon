@@ -1,0 +1,4 @@
+LI t0, 5
+LI t1, 12
+SUB a0, t0, t1
+EBREAK
